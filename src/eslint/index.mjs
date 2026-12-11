@@ -169,7 +169,11 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
             uuid: false,
             uuids: false,
             x: false,
-            y: false
+            y: false,
+            acc: false,
+            opt: false,
+            ref: false,
+            arg: false
           }
         }
       ],
