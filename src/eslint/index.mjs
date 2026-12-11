@@ -132,7 +132,7 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
       'arrow-body-style': ['error', 'as-needed'],
       curly: ['error', 'multi'],
       'dot-notation': 'error',
-      eqeqeq: 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
       'no-array-constructor': 'error',
       'no-else-return': 'error',
       'no-lonely-if': 'error',
@@ -169,7 +169,7 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
             uuid: false,
             uuids: false,
             x: false,
-            y: false,
+            y: false
           }
         }
       ],
