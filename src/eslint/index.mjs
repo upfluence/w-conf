@@ -310,19 +310,30 @@ export const nodeFiles = (files = DEFAULT_NODE_FILES) => {
     { ...n.configs['flat/recommended-module'], files: ['**/*.mjs'] }
   ];
 
-  return nodeConfigs.map((config) => ({
-    ...config,
-    name: `upfluence/${config.name}`,
-    files: config.files.flatMap((moduleGlob) => files.map((fileGlob) => [fileGlob, moduleGlob])),
-    languageOptions: {
-      ...config.languageOptions,
-      ecmaVersion: 'latest',
-      globals: {
-        ...browserGlobalsOff,
-        ...(config.languageOptions?.globals ?? {})
+  return [
+    ...nodeConfigs.map((config) => ({
+      ...config,
+      name: `upfluence/${config.name}`,
+      files: config.files.flatMap((moduleGlob) => files.map((fileGlob) => [fileGlob, moduleGlob])),
+      languageOptions: {
+        ...config.languageOptions,
+        ecmaVersion: 'latest',
+        globals: {
+          ...browserGlobalsOff,
+          ...(config.languageOptions?.globals ?? {})
+        }
+      }
+    })),
+    {
+      name: 'upfluence/node-config-files',
+      files: files.map((fileGlob) => [fileGlob, '**/*.config.mjs']),
+      plugins: { n },
+      rules: {
+        // Dev-only config files (e.g. eslint.config.mjs, prettier.config.mjs) import devDependencies.
+        'n/no-unpublished-import': 'off'
       }
     }
-  }));
+  ];
 };
 
 /*

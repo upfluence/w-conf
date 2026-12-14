@@ -78,7 +78,8 @@ const profiles: Profile[] = [
     ['ember-cli-build.js', 'scripts/foo.js', 'tests/dummy/config/environment.js']
   ),
   createProfile('node-cjs', ['scripts/foo.cjs']),
-  createProfile('node-mjs', ['eslint.config.mjs', 'prettier.config.mjs'], ['scripts/foo.mjs'])
+  createProfile('node-mjs', ['scripts/foo.mjs']),
+  createProfile('node-config-mjs', ['eslint.config.mjs', 'prettier.config.mjs'])
 ];
 
 const compare = (left: string, right: string): number => (left < right ? -1 : left > right ? 1 : 0);
