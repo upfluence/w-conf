@@ -16,6 +16,7 @@
  */
 import js from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
+// @ts-expect-error -- eslint-plugin-ember does not ship TypeScript declarations
 import ember from 'eslint-plugin-ember/recommended';
 import n from 'eslint-plugin-n';
 import qunit from 'eslint-plugin-qunit';
@@ -285,10 +286,12 @@ export const qunitTests = (files = DEFAULT_TEST_FILES) =>
         {
           name: 'upfluence/qunit-tests',
           files,
-          plugins: { qunit },
+          plugins: { qunit, unicorn },
           rules: {
             ...qunit.configs.recommended.rules,
-            'qunit/require-expect': ['error', 'except-simple']
+            'qunit/require-expect': ['error', 'except-simple'],
+            // Conflicts with `qunit/no-early-return` in QUnit test callbacks.
+            'unicorn/prefer-early-return': 'off'
           }
         }
       ];

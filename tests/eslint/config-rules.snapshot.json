@@ -616,7 +616,13 @@
     ],
     "eqeqeq": [
       {
-        "config": ["error", "always"],
+        "config": [
+          "error",
+          "always",
+          {
+            "null": "ignore"
+          }
+        ],
         "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
       }
     ],
@@ -1473,8 +1479,10 @@
           {
             "checkFilenames": false,
             "replacements": {
+              "acc": false,
               "application": false,
               "applications": false,
+              "arg": false,
               "args": false,
               "config": false,
               "configs": false,
@@ -1486,9 +1494,13 @@
               "ids": false,
               "init": false,
               "j": false,
+              "opt": false,
               "param": false,
               "params": false,
+              "prop": false,
+              "props": false,
               "queryParams": false,
+              "ref": false,
               "uuid": false,
               "uuids": false,
               "x": false,
@@ -1570,7 +1582,7 @@
             "maximumStatements": 1
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "node-js", "node-cjs", "node-mjs"]
       }
     ],
     "unicorn/prefer-math-min-max": [

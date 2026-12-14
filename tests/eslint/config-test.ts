@@ -184,3 +184,27 @@ test('resolved active ESLint rules match the profile snapshot', async () => {
   const expected = JSON.parse(readFileSync(snapshotPath, 'utf8'));
   assert.deepEqual(actual, expected);
 });
+
+test('qunit tests do not conflict between qunit/no-early-return and unicorn/prefer-early-return', async () => {
+  const code = `
+    import { module, test } from 'qunit';
+
+    module('example', function () {
+      test('checks conditional block without early return', function (assert) {
+        const shouldCheck = true;
+        if (shouldCheck) {
+          assert.ok(true);
+          assert.strictEqual(1, 1);
+        }
+      });
+    });
+  `;
+
+  const [result] = await defaultESLint.lintText(code, { filePath: 'tests/unit/example-test.ts' });
+  assert.ok(result);
+  const conflictingRules = result.messages
+    .map((message) => message.ruleId)
+    .filter((ruleId) => ruleId === 'unicorn/prefer-early-return' || ruleId === 'qunit/no-early-return');
+
+  assert.deepEqual(conflictingRules, []);
+});
