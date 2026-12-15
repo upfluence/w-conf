@@ -28,7 +28,7 @@ jobs:
         uses: pnpm/setup@v3
         with:
           version: 11
-          runtime: node@${{ env.NODE_VERSION }}
+          runtime: node@${{ env.NODE_VERSION || 'lts' }}
           cache: true
       - name: Test ESLint Config
         run: pnpm test
