@@ -31,6 +31,8 @@
     // Setting `noEmitOnError: false` allows tools respecting tsconfig to keep emitting
     // during development while `tsc` and `glint` still report errors in the CLI.
     "noEmitOnError": false,
+    // Allow importing JSON files directly (standard in modern bundlers).
+    "resolveJsonModule": true,
     "target": "es2024",
     // Don't implicitly pull in all `@types/*` packages (also matches TypeScript 6.0's
     // default). Load Ember 6+'s bundled types explicitly; repos needing ambient globals

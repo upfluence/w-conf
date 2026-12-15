@@ -11,90 +11,91 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '../..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
+assert.match(
+  pkg.dependencies?.typescript ?? '',
+  /^\d+\.\d+\.\d+$/,
+  'package.json should pin an exact typescript version in dependencies'
+);
+assert.equal(
+  pkg.dependencies.typescript,
+  ts.version,
+  'installed TypeScript version should match package.json dependencies.typescript'
+);
+assert.equal(pkg.devDependencies?.typescript, undefined, 'typescript should not be duplicated in devDependencies');
+assert.equal(pkg.peerDependencies?.typescript, undefined, 'typescript should not be duplicated in peerDependencies');
+
+const BASE_EXPECTED = {
+  allowJs: undefined,
+  allowUnreachableCode: false,
+  allowUnusedLabels: false,
+  checkJs: undefined,
+  erasableSyntaxOnly: true,
+  isolatedModules: true,
+  noEmit: true,
+  noFallthroughCasesInSwitch: true,
+  noImplicitOverride: true,
+  noImplicitReturns: true,
+  noPropertyAccessFromIndexSignature: undefined,
+  noUncheckedIndexedAccess: true,
+  noUnusedLocals: true,
+  noUnusedParameters: true,
+  resolveJsonModule: undefined,
+  skipLibCheck: true,
+  strict: true,
+  target: ts.ScriptTarget.ESNext,
+  types: [],
+  verbatimModuleSyntax: true
+};
+
+const EMBER_EXPECTED = {
+  ...BASE_EXPECTED,
+  allowImportingTsExtensions: true,
+  allowJs: false,
+  allowSyntheticDefaultImports: true,
+  experimentalDecorators: true,
+  module: ts.ModuleKind.ESNext,
+  moduleResolution: ts.ModuleResolutionKind.Bundler,
+  noEmitOnError: false,
+  resolveJsonModule: true,
+  target: ts.ScriptTarget.ES2024,
+  types: ['ember-source/types']
+};
+
 const PRESETS = [
   {
     exportKey: './tsconfig/base.json',
     file: 'src/tsconfig/tsconfig.base.json',
-    expected: {
-      allowJs: undefined,
-      checkJs: undefined,
-      erasableSyntaxOnly: true,
-      isolatedModules: true,
-      noEmit: true,
-      noPropertyAccessFromIndexSignature: undefined,
-      noUncheckedIndexedAccess: true,
-      resolveJsonModule: true,
-      skipLibCheck: true,
-      strict: true,
-      target: ts.ScriptTarget.ESNext,
-      types: [],
-      verbatimModuleSyntax: true
-    }
+    expected: BASE_EXPECTED
   },
   {
     exportKey: './tsconfig/ember.json',
     file: 'src/tsconfig/tsconfig.ember.json',
-    expected: {
-      allowImportingTsExtensions: true,
-      allowJs: false,
-      allowSyntheticDefaultImports: true,
-      checkJs: undefined,
-      erasableSyntaxOnly: true,
-      experimentalDecorators: true,
-      module: ts.ModuleKind.ESNext,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
-      noEmit: true,
-      noEmitOnError: false,
-      noPropertyAccessFromIndexSignature: undefined,
-      noUncheckedIndexedAccess: true,
-      strict: true,
-      target: ts.ScriptTarget.ES2024,
-      types: ['ember-source/types'],
-      verbatimModuleSyntax: true
-    }
+    expected: EMBER_EXPECTED
   },
   {
     exportKey: './tsconfig/ember-library.json',
     file: 'src/tsconfig/tsconfig.ember-library.json',
     expected: {
-      allowImportingTsExtensions: true,
-      allowJs: false,
-      allowSyntheticDefaultImports: true,
-      checkJs: undefined,
+      ...EMBER_EXPECTED,
       declaration: true,
       declarationMap: true,
       emitDeclarationOnly: true,
-      erasableSyntaxOnly: true,
-      experimentalDecorators: true,
-      module: ts.ModuleKind.ESNext,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
-      noEmit: false,
-      noEmitOnError: false,
-      noPropertyAccessFromIndexSignature: undefined,
-      noUncheckedIndexedAccess: true,
-      strict: true,
-      target: ts.ScriptTarget.ES2024,
-      types: ['ember-source/types'],
-      verbatimModuleSyntax: true
+      noEmit: false
     }
   },
   {
     exportKey: './tsconfig/node.json',
     file: 'src/tsconfig/tsconfig.node.json',
     expected: {
+      ...BASE_EXPECTED,
       allowJs: true,
       checkJs: true,
-      erasableSyntaxOnly: true,
       esModuleInterop: true,
+      lib: ['lib.esnext.d.ts'],
       module: ts.ModuleKind.NodeNext,
       moduleResolution: ts.ModuleResolutionKind.NodeNext,
-      noEmit: true,
-      noPropertyAccessFromIndexSignature: undefined,
-      noUncheckedIndexedAccess: true,
-      strict: true,
-      target: ts.ScriptTarget.ESNext,
-      types: ['node'],
-      verbatimModuleSyntax: true
+      resolveJsonModule: true,
+      types: ['node']
     }
   }
 ];
@@ -104,7 +105,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'w-conf-tsconfig-test-'));
 try {
   // Stub declared global type libraries and link @upfluence/w-conf in an isolated directory
   // (without @ember/app-tsconfig) to verify presets resolve via package exports and produce
-  // zero TS 6+ diagnostics.
+  // zero diagnostics.
   const emberTypesDir = path.join(tmpDir, 'node_modules/ember-source/types');
   const nodeTypesDir = path.join(tmpDir, 'node_modules/@types/node');
   const wConfScopeDir = path.join(tmpDir, 'node_modules/@upfluence');
@@ -150,6 +151,23 @@ try {
       assert.deepEqual(parsed.options[option], expectedValue, `${preset.file}: compilerOptions.${option} mismatch`);
     }
   }
+
+  // Verify the Node preset does not expose browser DOM globals (e.g. `document`).
+  const domProbePath = path.join(tmpDir, 'dom-probe.ts');
+  const nodeDomConfigPath = path.join(tmpDir, 'tsconfig.node-dom.json');
+  fs.writeFileSync(domProbePath, 'const title = document.title;\nvoid title;\n');
+  fs.writeFileSync(
+    nodeDomConfigPath,
+    JSON.stringify({ extends: `${pkg.name}/tsconfig/node.json`, include: ['dom-probe.ts'] }, null, 2)
+  );
+  const domRead = ts.readConfigFile(nodeDomConfigPath, ts.sys.readFile);
+  const domParsed = ts.parseJsonConfigFileContent(domRead.config, ts.sys, tmpDir, undefined, nodeDomConfigPath);
+  const domProgram = ts.createProgram(domParsed.fileNames, domParsed.options);
+  const domSemanticCodes = domProgram.getSemanticDiagnostics().map((d) => d.code);
+  assert.ok(
+    domSemanticCodes.includes(2584),
+    `src/tsconfig/tsconfig.node.json: expected TS2584 for browser global \`document\`, got ${JSON.stringify(domSemanticCodes)}`
+  );
 
   console.log(`All ${PRESETS.length} TypeScript preset checks passed (TypeScript ${ts.version}).`);
 } finally {

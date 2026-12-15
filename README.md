@@ -14,9 +14,23 @@ You can extend your project's configuration files with the shared configurations
 
 ### TypeScript
 
+`@upfluence/w-conf` bundles a pinned `typescript` version (currently `5.9.3`) as
+a package dependency so it serves as the single source of truth for the
+TypeScript version across projects. Consuming repositories do not need to
+declare `typescript` in their own `package.json`; upgrading `@upfluence/w-conf`
+upgrades TypeScript consistently across the platform.
+
+If a repository needs to override the bundled TypeScript version, declare
+`typescript` directly in that repository's `devDependencies` (and optionally
+set `pnpm.overrides.typescript` to also deduplicate transitive dependencies).
+
+> **pnpm note**: `tsc` is available out of the box, but in repositories that do
+> not enable `shamefully-hoist=true`, add `public-hoist-pattern[]=*typescript*`
+> to `.npmrc` if tools such as Glint or your editor's TypeScript SDK need to
+> resolve `node_modules/typescript` at the workspace root.
+
 The package exports four TypeScript 6+ ready configurations: a shared baseline,
-plus Node, Ember app/engine/v1-addon, and Ember v2-addon library presets. They
-require TypeScript 5.9 or newer.
+plus Node, Ember app/engine/v1-addon, and Ember v2-addon library presets.
 
 Extend the preset that matches the project environment:
 
@@ -43,14 +57,15 @@ The exported configurations are:
 - `base.json` provides strict checking (`strict`, `noUncheckedIndexedAccess`),
   unused-code and control-flow checks, `noImplicitOverride`, and
   `erasableSyntaxOnly`. It also sets `target` to `ESNext`, enables
-  `isolatedModules`, `verbatimModuleSyntax`, `resolveJsonModule`,
-  `skipLibCheck`, `noEmit`, and explicit global types (`"types": []`). It
-  intentionally omits `allowJs`/`checkJs` and `noPropertyAccessFromIndexSignature`.
+  `isolatedModules`, `verbatimModuleSyntax`, `skipLibCheck`, `noEmit`, and
+  explicit global types (`"types": []`). It intentionally omits
+  `allowJs`/`checkJs` and `noPropertyAccessFromIndexSignature`.
 - `ember.json` extends `base.json` and inlines `@ember/app-tsconfig` (v2.1.0)
   directly — no extra `@ember/app-tsconfig` or `@tsconfig/ember` dependency is
   required in consuming projects. It sets `target` to `es2024`, `module` to
-  `esnext`, `moduleResolution` to `bundler`, `allowImportingTsExtensions`,
-  `allowJs: false`, `allowSyntheticDefaultImports`, `experimentalDecorators`,
+  `esnext`, `moduleResolution` to `bundler`, `resolveJsonModule`,
+  `allowImportingTsExtensions`, `allowJs: false`,
+  `allowSyntheticDefaultImports`, `experimentalDecorators`,
   `noEmitOnError: false`, and `"types": ["ember-source/types"]`.
 - `ember-library.json` extends `ember.json` and inlines
   `@ember/library-tsconfig` (v3.0.0) declaration-emit settings for Ember v2
@@ -58,7 +73,8 @@ The exported configurations are:
   `noEmit: false`). Keep addon-specific settings such as `declarationDir` and
   `rootDir` in the addon's own `tsconfig.json`.
 - `node.json` extends `base.json` with `allowJs`, `checkJs`, `esModuleInterop`,
-  `NodeNext` module and module-resolution settings, and `"types": ["node"]`.
+  `"lib": ["ESNext"]` (excluding browser DOM globals), `NodeNext` module and
+  module-resolution settings, `resolveJsonModule`, and `"types": ["node"]`.
 
 Projects that need only the shared baseline can extend
 `@upfluence/w-conf/tsconfig/base.json` directly. Keep project-specific settings
@@ -67,15 +83,18 @@ own `tsconfig.json`.
 
 #### Notes & TypeScript 6+ Readiness
 
-All exported presets are validated against TypeScript 6.0+ with zero deprecation
-diagnostics and work across both `w-conf` (Node) and Upfluence Ember repos:
+All exported presets are validated against the bundled TypeScript version
+(`5.9.3`) with zero diagnostics and avoid deprecated options so they remain
+ready for TypeScript 6.0+ across both `w-conf` (Node) and Upfluence Ember repos:
 
-- **Explicit `types` (TS 6.0 default)**: Both `base.json` (`[]`) and
-  `ember.json` (`["ember-source/types"]`) disable automatic loading of all
-  `@types/*` packages. Repos that rely on ambient globals without explicit
-  imports (e.g. `qunit`, `sinon`, `vite/client`, `@embroider/core/virtual`, or
-  `google.maps`) should declare them in their own `compilerOptions.types`
-  (including `"ember-source/types"` unless referenced via `types/global.d.ts`).
+- **Explicit `types` (TS 6.0 default)**: `base.json` (`[]`),
+  `ember.json` (`["ember-source/types"]`), and `node.json` (`["node"]`) disable
+  automatic loading of all `@types/*` packages. Repos that rely on ambient
+  globals without explicit imports (e.g. `qunit`, `sinon`, `vite/client`,
+  `@embroider/core/virtual`, or `google.maps`) should declare them in their own
+  `compilerOptions.types` while keeping the preset's entries (such as
+  `"ember-source/types"` unless referenced via `types/global.d.ts`, or `"node"`
+  for Node projects).
 - **Avoid deprecated `baseUrl` (`TS5101`)**: Do not set `"baseUrl": "."` in
   consuming `tsconfig.json` files. Prefix `paths` entries with `./` (for
   example, `"my-app/*": ["./app/*"]`) so path aliases work cleanly in TypeScript

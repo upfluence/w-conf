@@ -42,8 +42,7 @@
     "baseline-browser-mapping": "^2.11.13",
     "browserslist": "^4.28.8",
     "eslint": "^10.5.0",
-    "prettier": "^3.6.2",
-    "typescript": "^6.0.3"
+    "prettier": "^3.6.2"
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
@@ -54,13 +53,13 @@
     "eslint-plugin-sonarjs": "^4.2.2",
     "eslint-plugin-unicorn": "^79.0.0",
     "globals": "^17.7.0",
+    "typescript": "5.9.3",
     "typescript-eslint": "^8.62.0"
   },
   "peerDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
     "eslint": ">=10.5.0",
-    "prettier": "^3.6.2",
-    "typescript": ">=5.9.0"
+    "prettier": "^3.6.2"
   },
   "type": "module",
   "files": [

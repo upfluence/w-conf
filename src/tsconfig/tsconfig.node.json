@@ -5,9 +5,10 @@
     "allowJs": true,
     "checkJs": true,
     "esModuleInterop": true,
+    "lib": ["ESNext"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "target": "ESNext",
+    "resolveJsonModule": true,
     "types": ["node"]
   }
 }

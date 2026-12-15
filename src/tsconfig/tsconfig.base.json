@@ -18,8 +18,6 @@
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    // Allow importing JSON files directly (standard in modern Node and bundlers).
-    "resolveJsonModule": true,
     // Practically impossible to have every package in the dependency graph carry
     // mutually compatible types; avoids inactionable third-party noise.
     "skipLibCheck": true,
