@@ -8,10 +8,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  NODE_VERSION: ${{ vars.NODE_VERSION }}
-
 permissions:
   contents: read
   packages: write
@@ -22,14 +18,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - &checkout
-        uses: actions/checkout@v7
       - &setup
-        uses: pnpm/setup@v3
+        uses: upfluence/actions/setup-js@master
         with:
-          version: 11
-          runtime: node@${{ env.NODE_VERSION || 'lts' }}
-          cache: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: ${{ vars.NODE_VERSION }}
+          pnpm-version: ${{ vars.PNPM_VERSION || '10' }}
       - name: Test ESLint Config
         run: pnpm test
 
@@ -41,7 +35,6 @@ jobs:
       GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
       GOOGLE_APPLICATION_CREDENTIALS_JSON_BASE64: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON_BASE64 }}
     steps:
-      - *checkout
       - *setup
       - name: Validate Web Baseline Target
         run: pnpm web-baseline:check:target
@@ -60,7 +53,6 @@ jobs:
     if: contains(github.ref, 'refs/tags/v')
     timeout-minutes: 10
     steps:
-      - *checkout
       - *setup
       - name: Publish
         run: |
