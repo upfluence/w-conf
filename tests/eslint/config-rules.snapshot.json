@@ -115,6 +115,16 @@
     "node-mjs": [
       {
         "configuration": "default",
+        "file": "scripts/foo.mjs"
+      },
+      {
+        "configuration": "monorepo",
+        "file": "packages/example/scripts/foo.mjs"
+      }
+    ],
+    "node-config-mjs": [
+      {
+        "configuration": "default",
         "file": "eslint.config.mjs"
       },
       {
@@ -123,7 +133,11 @@
       },
       {
         "configuration": "monorepo",
-        "file": "packages/example/scripts/foo.mjs"
+        "file": "packages/example/eslint.config.mjs"
+      },
+      {
+        "configuration": "monorepo",
+        "file": "packages/example/prettier.config.mjs"
       }
     ]
   },
@@ -293,19 +307,19 @@
     "arrow-body-style": [
       {
         "config": ["error", "as-needed"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "constructor-super": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "curly": [
       {
         "config": ["error", "multi"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "dot-notation": [
@@ -317,7 +331,7 @@
             "allowPattern": ""
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "ember/avoid-using-needs-in-controllers": [
@@ -616,14 +630,20 @@
     ],
     "eqeqeq": [
       {
-        "config": ["error", "always"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "config": [
+          "error",
+          "always",
+          {
+            "null": "ignore"
+          }
+        ],
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "for-direction": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "getter-return": [
@@ -634,55 +654,55 @@
             "allowImplicit": false
           }
         ],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/hashbang": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-deprecated-api": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-exports-assign": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-extraneous-import": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-extraneous-require": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-missing-import": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-missing-require": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-process-exit": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-unpublished-import": [
@@ -694,13 +714,13 @@
     "n/no-unpublished-require": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-unsupported-features/es-builtins": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-unsupported-features/es-syntax": [
@@ -720,67 +740,67 @@
             "ignores": ["modules"]
           }
         ],
-        "profiles": ["node-mjs"]
+        "profiles": ["node-mjs", "node-config-mjs"]
       }
     ],
     "n/no-unsupported-features/node-builtins": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "n/process-exit-as-throw": [
       {
         "config": ["error"],
-        "profiles": ["node-js", "node-cjs", "node-mjs"]
+        "profiles": ["node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-array-constructor": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-async-promise-executor": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-case-declarations": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-class-assign": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-compare-neg-zero": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-cond-assign": [
       {
         "config": ["error", "except-parens"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-const-assign": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-constant-binary-expression": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-constant-condition": [
@@ -791,55 +811,55 @@
             "checkLoops": "allExceptWhileTrue"
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-control-regex": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-debugger": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-delete-var": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-dupe-args": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-dupe-class-members": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-dupe-else-if": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-dupe-keys": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-duplicate-case": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-else-return": [
@@ -850,7 +870,7 @@
             "allowElseIf": true
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-empty": [
@@ -861,13 +881,13 @@
             "allowEmptyCatch": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-empty-character-class": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-empty-pattern": [
@@ -878,25 +898,25 @@
             "allowObjectPatternsAsParameters": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-empty-static-block": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-ex-assign": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-extra-boolean-cast": [
       {
         "config": ["error", {}],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-fallthrough": [
@@ -908,13 +928,13 @@
             "reportUnusedFallthroughComment": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-func-assign": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-global-assign": [
@@ -925,19 +945,19 @@
             "exceptions": []
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-import-assign": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-invalid-regexp": [
       {
         "config": ["error", {}],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-irregular-whitespace": [
@@ -952,19 +972,19 @@
             "skipTemplates": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-lonely-if": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-loss-of-precision": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-misleading-character-class": [
@@ -975,37 +995,37 @@
             "allowEscape": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-new-native-nonconstructor": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-nonoctal-decimal-escape": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-obj-calls": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-octal": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-prototype-builtins": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-redeclare": [
@@ -1016,13 +1036,13 @@
             "builtinGlobals": true
           }
         ],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-regex-spaces": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-self-assign": [
@@ -1033,13 +1053,13 @@
             "props": true
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-setter-return": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-shadow-restricted-names": [
@@ -1050,25 +1070,25 @@
             "reportGlobalThis": true
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-sparse-arrays": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-this-before-super": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unassigned-vars": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-undef": [
@@ -1079,7 +1099,7 @@
             "typeof": false
           }
         ],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unneeded-ternary": [
@@ -1090,19 +1110,19 @@
             "defaultAssignment": true
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unreachable": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unsafe-finally": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unsafe-negation": [
@@ -1113,7 +1133,7 @@
             "enforceForOrderingRelations": false
           }
         ],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unsafe-optional-chaining": [
@@ -1124,19 +1144,19 @@
             "disallowArithmeticOperators": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unused-labels": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unused-private-class-members": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-unused-vars": [
@@ -1153,25 +1173,25 @@
             "vars": "all"
           }
         ],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-useless-assignment": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-useless-backreference": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-useless-catch": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-useless-escape": [
@@ -1182,25 +1202,25 @@
             "allowRegexCharacters": []
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-var": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "no-with": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "object-shorthand": [
       {
         "config": ["error", "properties"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "prefer-const": [
@@ -1212,7 +1232,7 @@
             "ignoreReadBeforeAssign": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "prefer-rest-params": [
@@ -1230,7 +1250,7 @@
     "prefer-template": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "preserve-caught-error": [
@@ -1241,7 +1261,7 @@
             "requireCatchParameter": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "qunit/assert-args": [
@@ -1457,13 +1477,13 @@
     "require-yield": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "sonarjs/prefer-immediate-return": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/name-replacements": [
@@ -1473,8 +1493,10 @@
           {
             "checkFilenames": false,
             "replacements": {
+              "acc": false,
               "application": false,
               "applications": false,
+              "arg": false,
               "args": false,
               "config": false,
               "configs": false,
@@ -1486,9 +1508,13 @@
               "ids": false,
               "init": false,
               "j": false,
+              "opt": false,
               "param": false,
               "params": false,
+              "prop": false,
+              "props": false,
               "queryParams": false,
+              "ref": false,
               "uuid": false,
               "uuids": false,
               "x": false,
@@ -1496,7 +1522,7 @@
             }
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/numeric-separators-style": [
@@ -1524,7 +1550,7 @@
             "onlyIfContainsSeparator": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-array-find": [
@@ -1535,7 +1561,7 @@
             "checkFromLast": true
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-array-flat": [
@@ -1546,19 +1572,19 @@
             "functions": []
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-array-flat-map": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-date-now": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-early-return": [
@@ -1570,55 +1596,55 @@
             "maximumStatements": 1
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-math-min-max": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-modern-dom-apis": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-modern-math-apis": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-negative-index": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-regexp-test": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-set-size": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-string-starts-ends-with": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-string-trim-start-end": [
       {
         "config": ["error"],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "unicorn/prefer-ternary": [
@@ -1631,7 +1657,7 @@
             "checkVaryingBase": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "use-isnan": [
@@ -1643,7 +1669,7 @@
             "enforceForSwitchCase": true
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
     "valid-typeof": [
@@ -1654,7 +1680,7 @@
             "requireStringLiterals": false
           }
         ],
-        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs"]
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ]
   }

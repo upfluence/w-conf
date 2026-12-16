@@ -78,7 +78,8 @@ const profiles: Profile[] = [
     ['ember-cli-build.js', 'scripts/foo.js', 'tests/dummy/config/environment.js']
   ),
   createProfile('node-cjs', ['scripts/foo.cjs']),
-  createProfile('node-mjs', ['eslint.config.mjs', 'prettier.config.mjs'], ['scripts/foo.mjs'])
+  createProfile('node-mjs', ['scripts/foo.mjs']),
+  createProfile('node-config-mjs', ['eslint.config.mjs', 'prettier.config.mjs'])
 ];
 
 const compare = (left: string, right: string): number => (left < right ? -1 : left > right ? 1 : 0);
@@ -183,4 +184,28 @@ test('resolved active ESLint rules match the profile snapshot', async () => {
 
   const expected = JSON.parse(readFileSync(snapshotPath, 'utf8'));
   assert.deepEqual(actual, expected);
+});
+
+test('qunit tests do not conflict between qunit/no-early-return and unicorn/prefer-early-return', async () => {
+  const code = `
+    import { module, test } from 'qunit';
+
+    module('example', function () {
+      test('checks conditional block without early return', function (assert) {
+        const shouldCheck = true;
+        if (shouldCheck) {
+          assert.ok(true);
+          assert.strictEqual(1, 1);
+        }
+      });
+    });
+  `;
+
+  const [result] = await defaultESLint.lintText(code, { filePath: 'tests/unit/example-test.ts' });
+  assert.ok(result);
+  const conflictingRules = result.messages
+    .map((message) => message.ruleId)
+    .filter((ruleId) => ruleId === 'unicorn/prefer-early-return' || ruleId === 'qunit/no-early-return');
+
+  assert.deepEqual(conflictingRules, []);
 });

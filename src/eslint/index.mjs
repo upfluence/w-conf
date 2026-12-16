@@ -16,6 +16,7 @@
  */
 import js from '@eslint/js';
 import eslintConfigPrettier from 'eslint-config-prettier';
+// @ts-expect-error -- eslint-plugin-ember does not ship TypeScript declarations
 import ember from 'eslint-plugin-ember/recommended';
 import n from 'eslint-plugin-n';
 import qunit from 'eslint-plugin-qunit';
@@ -132,7 +133,7 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
       'arrow-body-style': ['error', 'as-needed'],
       curly: ['error', 'multi'],
       'dot-notation': 'error',
-      eqeqeq: 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
       'no-array-constructor': 'error',
       'no-else-return': 'error',
       'no-lonely-if': 'error',
@@ -170,6 +171,12 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
             uuids: false,
             x: false,
             y: false,
+            acc: false,
+            opt: false,
+            ref: false,
+            arg: false,
+            prop: false,
+            props: false
           }
         }
       ],
@@ -279,10 +286,12 @@ export const qunitTests = (files = DEFAULT_TEST_FILES) =>
         {
           name: 'upfluence/qunit-tests',
           files,
-          plugins: { qunit },
+          plugins: { qunit, unicorn },
           rules: {
             ...qunit.configs.recommended.rules,
-            'qunit/require-expect': ['error', 'except-simple']
+            'qunit/require-expect': ['error', 'except-simple'],
+            // Conflicts with `qunit/no-early-return` in QUnit test callbacks.
+            'unicorn/prefer-early-return': 'off'
           }
         }
       ];
@@ -301,19 +310,30 @@ export const nodeFiles = (files = DEFAULT_NODE_FILES) => {
     { ...n.configs['flat/recommended-module'], files: ['**/*.mjs'] }
   ];
 
-  return nodeConfigs.map((config) => ({
-    ...config,
-    name: `upfluence/${config.name}`,
-    files: config.files.flatMap((moduleGlob) => files.map((fileGlob) => [fileGlob, moduleGlob])),
-    languageOptions: {
-      ...config.languageOptions,
-      ecmaVersion: 'latest',
-      globals: {
-        ...browserGlobalsOff,
-        ...(config.languageOptions?.globals ?? {})
+  return [
+    ...nodeConfigs.map((config) => ({
+      ...config,
+      name: `upfluence/${config.name}`,
+      files: config.files.flatMap((moduleGlob) => files.map((fileGlob) => [fileGlob, moduleGlob])),
+      languageOptions: {
+        ...config.languageOptions,
+        ecmaVersion: 'latest',
+        globals: {
+          ...browserGlobalsOff,
+          ...(config.languageOptions?.globals ?? {})
+        }
+      }
+    })),
+    {
+      name: 'upfluence/node-config-files',
+      files: files.map((fileGlob) => [fileGlob, '**/*.config.mjs']),
+      plugins: { n },
+      rules: {
+        // Dev-only config files (e.g. eslint.config.mjs, prettier.config.mjs) import devDependencies.
+        'n/no-unpublished-import': 'off'
       }
     }
-  }));
+  ];
 };
 
 /*
