@@ -8,10 +8,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  NODE_VERSION: ${{ vars.NODE_VERSION }}
-
 permissions:
   contents: read
   packages: write
@@ -22,16 +18,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4
+      - &setup
+        uses: upfluence/actions/setup-js@master
         with:
-          version: 10
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '${{ env.NODE_VERSION }}'
-          cache: 'pnpm'
-      - name: Install Dependencies
-        run: pnpm install
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: ${{ vars.NODE_VERSION }}
+          pnpm-version: ${{ vars.PNPM_VERSION || '10' }}
       - name: Test ESLint Config
         run: pnpm test
 
@@ -43,16 +35,7 @@ jobs:
       GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
       GOOGLE_APPLICATION_CREDENTIALS_JSON_BASE64: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON_BASE64 }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '${{ env.NODE_VERSION }}'
-          cache: 'pnpm'
-      - name: Install Dependencies
-        run: pnpm install
+      - *setup
       - name: Validate Web Baseline Target
         run: pnpm web-baseline:check:target
       - name: Test Web Baseline Checker
@@ -70,16 +53,7 @@ jobs:
     if: contains(github.ref, 'refs/tags/v')
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v3
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '${{ env.NODE_VERSION }}'
-          cache: 'pnpm'
-      - name: Install Dependencies
-        run: pnpm install
+      - *setup
       - name: Publish
         run: |
           echo "//npm.pkg.github.com/:_authToken=$GITHUB_TOKEN" >> ~/.npmrc
