@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig.json",
+  "compilerOptions": {
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    // Only TypeScript-specific syntax without runtime semantics is allowed
+    // (rejects enums, runtime namespaces, constructor parameter properties,
+    // non-ECMAScript `import =` / `export =`, and `<T>` type assertions).
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    // Runtime JavaScript is emitted by the project's bundler/transpiler (or run directly);
+    // override in library configs that emit declarations.
+    "noEmit": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    // Strictness settings aligned with Ember's SemVer Types contract.
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    // Practically impossible to have every package in the dependency graph carry
+    // mutually compatible types; avoids inactionable third-party noise.
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ESNext",
+    // Don't implicitly pull in all `@types/*` packages (matches TypeScript 6.0's default).
+    "types": [],
+    // Enforce `import type` so type-only dependencies are never retained in compiled output.
+    "verbatimModuleSyntax": true
+  }
+}

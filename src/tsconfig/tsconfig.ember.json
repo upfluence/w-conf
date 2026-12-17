@@ -1,0 +1,42 @@
+{
+  // Inline @ember/app-tsconfig@2.1.0 so consumers only depend on @upfluence/w-conf.
+  // Reference: https://guides.emberjs.com/release/typescript/
+  // Upstream:  https://github.com/ember-cli/tsconfigs/blob/main/%40ember/app-tsconfig/tsconfig.json
+  "$schema": "https://json.schemastore.org/tsconfig.json",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // Allow `.ts` extensions on relative imports so tooling plugins can resolve
+    // and transform custom files. Classic Broccoli apps cannot use extensions,
+    // whereas v2 apps/addons (Vite, Rollup) may prefer them; this allows without requiring.
+    "allowImportingTsExtensions": true,
+    // Trying to check Ember apps and addons with `allowJs: true` causes many
+    // unresolvable type errors because without considerable extra configuration it
+    // includes files that appear resolvable to TS but live outside valid Node-resolvable
+    // locations or lack TS-ready types. Repos migrating off legacy `.js` files may
+    // temporarily override this locally.
+    "allowJs": false,
+    // Represents how bundlers actually handle default-import interop and stays
+    // future-compatible with `bundler` and `nodenext` modes. Since Ember apps and
+    // addons never emit runtime JS with `tsc`, this makes type-checking do the right
+    // thing without affecting emit. `esModuleInterop` is intentionally left unset so
+    // TS uses whatever default applies to the configured `module` mode.
+    "allowSyntheticDefaultImports": true,
+    // Ember makes heavy use of legacy decorators; TS does not support them without this flag.
+    "experimentalDecorators": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    // Ember uses Babel for emitting runtime code so non-stable features (especially
+    // decorators) always go through the same transpiler. `noEmit: true` is inherited
+    // from `base.json` so `tsc` never accidentally emits broken runtime JS.
+    // Setting `noEmitOnError: false` allows tools respecting tsconfig to keep emitting
+    // during development while `tsc` and `glint` still report errors in the CLI.
+    "noEmitOnError": false,
+    // Allow importing JSON files directly (standard in modern bundlers).
+    "resolveJsonModule": true,
+    "target": "es2024",
+    // Don't implicitly pull in all `@types/*` packages (also matches TypeScript 6.0's
+    // default). Load Ember 6+'s bundled types explicitly; repos needing ambient globals
+    // (e.g., `qunit`, `sinon`, `vite/client`) should extend this list locally.
+    "types": ["ember-source/types"]
+  }
+}

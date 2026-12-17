@@ -10,6 +10,8 @@
   "keywords": [
     "upfluence",
     "configuration",
+    "typescript",
+    "tsconfig",
     "prettier",
     "eslint",
     "eslintconfig",
@@ -27,6 +29,7 @@
     "web-baseline:check:csv": "node scripts/check-web-baseline-coverage.mjs --csv",
     "web-baseline:check:target": "node scripts/check-web-baseline-coverage.mjs --check-target-only",
     "web-baseline:test": "node tests/web-baseline/coverage-test.mjs",
+    "tsconfig:test": "node tests/tsconfig/presets-test.mjs",
     "format": "prettier --write ./{src,tests,scripts}/**/*",
     "format:check": "prettier --check --ignore-unknown ./{src,tests,scripts}/**/*",
     "test": "node --experimental-strip-types --test tests/eslint/*.ts",
@@ -39,8 +42,7 @@
     "baseline-browser-mapping": "^2.11.13",
     "browserslist": "^4.28.8",
     "eslint": "^10.5.0",
-    "prettier": "^3.6.2",
-    "typescript": "^6.0.3"
+    "prettier": "^3.6.2"
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
@@ -51,6 +53,7 @@
     "eslint-plugin-sonarjs": "^4.2.2",
     "eslint-plugin-unicorn": "^79.0.0",
     "globals": "^17.7.0",
+    "typescript": "5.9.3",
     "typescript-eslint": "^8.62.0"
   },
   "peerDependencies": {
@@ -65,6 +68,10 @@
   "exports": {
     "./prettier": "./src/prettier/index.mjs",
     "./eslint": "./src/eslint/index.mjs",
-    "./browsers/web-baseline.json": "./src/browsers/web-baseline.json"
+    "./browsers/web-baseline.json": "./src/browsers/web-baseline.json",
+    "./tsconfig/base.json": "./src/tsconfig/tsconfig.base.json",
+    "./tsconfig/ember.json": "./src/tsconfig/tsconfig.ember.json",
+    "./tsconfig/ember-library.json": "./src/tsconfig/tsconfig.ember-library.json",
+    "./tsconfig/node.json": "./src/tsconfig/tsconfig.node.json"
   }
 }

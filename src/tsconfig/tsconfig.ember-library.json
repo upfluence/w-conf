@@ -1,0 +1,17 @@
+{
+  // Inline @ember/library-tsconfig@3.0.0 declaration-emit settings for Ember v2 addons.
+  // Reference: https://guides.emberjs.com/release/typescript/
+  // Upstream:  https://github.com/ember-cli/tsconfigs/blob/main/%40ember/library-tsconfig/tsconfig.json
+  "$schema": "https://json.schemastore.org/tsconfig.json",
+  "extends": "./tsconfig.ember.json",
+  "compilerOptions": {
+    // Ember v2 addons use Babel/Rollup for compiling runtime JavaScript, so TypeScript
+    // emits only `.d.ts` declarations and declaration maps (letting IDEs jump directly
+    // to source files rather than generated `.d.ts` files).
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    // Must override `noEmit: true` from `base.json`; otherwise declarations will not emit.
+    "noEmit": false
+  }
+}
