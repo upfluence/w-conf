@@ -183,6 +183,7 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
           }
         }
       ],
+      'unicorn/no-for-loop': 'error',
       'unicorn/no-lonely-if': 'error',
       'unicorn/no-useless-spread': 'error',
       'unicorn/numeric-separators-style': 'error',
@@ -191,7 +192,7 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
       'unicorn/prefer-array-flat-map': 'error',
       'unicorn/prefer-boolean-return': 'error',
       'unicorn/prefer-date-now': 'error',
-      'unicorn/prefer-early-return': 'error',
+      'unicorn/prefer-early-return': ['error', { maximumStatements: 1, checkShortBodies: true }],
       'unicorn/prefer-includes': 'error',
       'unicorn/prefer-logical-operator-over-ternary': 'error',
       'unicorn/prefer-math-min-max': 'error',

@@ -1560,6 +1560,12 @@
         "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
+    "unicorn/no-for-loop": [
+      {
+        "config": ["error"],
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
+      }
+    ],
     "unicorn/no-lonely-if": [
       {
         "config": ["error"],
@@ -1645,7 +1651,7 @@
         "config": [
           "error",
           {
-            "checkShortBodies": false,
+            "checkShortBodies": true,
             "maximumStatements": 1
           }
         ],
