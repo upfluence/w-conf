@@ -122,8 +122,6 @@ export const core = /** @type {ESLintConfigElement[]} */ ([
 
 /*
  * Code-quality rules shared by JS and TS files.
- * All are auto-fixable except `unicorn/prefer-math-min-max` (suggestions only)
- * and most `eqeqeq` reports (only fixed when both sides are provably the same type).
  */
 export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
   {
@@ -134,14 +132,19 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
       curly: ['error', 'multi'],
       'dot-notation': 'error',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'max-depth': 'error',
       'no-array-constructor': 'error',
       'no-else-return': 'error',
       'no-lonely-if': 'error',
+      'no-param-reassign': 'error',
       'no-unneeded-ternary': 'error',
       'no-var': 'error',
       'object-shorthand': ['error', 'properties'],
+      'one-var': ['error', 'never'],
       'prefer-const': 'error',
       'prefer-template': 'error',
+      'sonarjs/cognitive-complexity': 'error',
+      'sonarjs/expression-complexity': 'error',
       'sonarjs/prefer-immediate-return': 'error',
       // File names are resolver lookups in Ember: never rename them.
       // `args` is the Glimmer component API, `application`/`configuration` appear in
@@ -180,13 +183,19 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
           }
         }
       ],
+      'unicorn/no-lonely-if': 'error',
+      'unicorn/no-useless-spread': 'error',
       'unicorn/numeric-separators-style': 'error',
       'unicorn/prefer-array-find': 'error',
       'unicorn/prefer-array-flat': 'error',
       'unicorn/prefer-array-flat-map': 'error',
+      'unicorn/prefer-boolean-return': 'error',
       'unicorn/prefer-date-now': 'error',
       'unicorn/prefer-early-return': 'error',
+      'unicorn/prefer-includes': 'error',
+      'unicorn/prefer-logical-operator-over-ternary': 'error',
       'unicorn/prefer-math-min-max': 'error',
+      'unicorn/prefer-minimal-ternary': 'error',
       'unicorn/prefer-modern-dom-apis': 'error',
       'unicorn/prefer-modern-math-apis': 'error',
       'unicorn/prefer-negative-index': 'error',
