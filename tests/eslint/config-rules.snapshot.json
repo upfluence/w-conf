@@ -1660,6 +1660,17 @@
         "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
+    "upfluence/no-intl-assignation": [
+      {
+        "config": [
+          "error",
+          {
+            "serviceNames": ["intl"]
+          }
+        ],
+        "profiles": ["base-js", "base-ts"]
+      }
+    ],
     "use-isnan": [
       {
         "config": [
