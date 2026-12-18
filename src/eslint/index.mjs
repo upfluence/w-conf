@@ -26,6 +26,8 @@ import { defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+import upfluence from './plugin/index.mjs';
+
 /**
  * A single ESLint flat-config element accepted by {@link defineConfig}.
  *
@@ -337,6 +339,26 @@ export const nodeFiles = (files = DEFAULT_NODE_FILES) => {
 };
 
 /*
+ * w-conf's own rules, for app and addon code (off in test and node files).
+ * The plugin is registered for every file, so a repo can override a rule's options without a `files` key.
+ */
+/**
+ * @param {string[]} [excludedFiles=[...DEFAULT_TEST_FILES, ...DEFAULT_NODE_FILES]]
+ * @returns {ESLintConfigElement[]}
+ */
+export const customRules = (excludedFiles = [...DEFAULT_TEST_FILES, ...DEFAULT_NODE_FILES]) => [
+  { name: 'upfluence/custom-plugin', plugins: { upfluence } },
+  {
+    name: 'upfluence/custom-rules',
+    files: ['**/*.{js,ts}'],
+    ignores: excludedFiles,
+    rules: {
+      'upfluence/no-intl-assignation': 'error'
+    }
+  }
+];
+
+/*
  * Re-export prettier so consumers always place it correctly (last).
  * `curly` is kept out: eslint-config-prettier turns it off, but `curly: multi`
  * does not conflict with Prettier (only `multi-line` / `multi-or-nest` do).
@@ -385,6 +407,7 @@ export const DEFAULT_IGNORES = [
  *  - TypeScript files (`typescript-eslint` recommended, untyped) — {@link typescript}
  *  - QUnit test files (`eslint-plugin-qunit`) — {@link qunitTests}
  *  - Node.js / config files (`eslint-plugin-n`, node globals) — {@link nodeFiles}
+ *  - w-conf's own rules (`upfluence/no-intl-assignation`), off in test and node files — {@link customRules}
  *  - Any additional flat-config elements passed via `extraESLintConfigs`
  *  - `eslint-config-prettier` — always last to silence formatting rules
  *
@@ -451,6 +474,7 @@ export function buildConfiguration(options = {}, ...extraESLintConfigs) {
     ...typescript,
     ...qunitTests(testFilesOrFallback),
     ...nodeFiles(nodeFilesOrFallback),
+    ...customRules([...testFilesOrFallback, ...nodeFilesOrFallback]),
     ...extraESLintConfigs,
     eslintConfigPrettierPlaceLast
   );

@@ -157,6 +157,7 @@ It includes:
 - `typescript-eslint` (`recommended`, untyped)
 - `eslint-plugin-qunit` for tests
 - `eslint-plugin-n` recommended rules for node/config files
+- w-conf's own rules (`customRules`): [`upfluence/no-intl-assignation`](#upfluenceno-intl-assignation)
 - `eslint-config-prettier`
 
 References:
@@ -246,9 +247,13 @@ import {
   typescript,
   qunitTests,
   nodeFiles,
+  customRules,
   DEFAULT_IGNORES,
+  DEFAULT_NODE_FILES,
   eslintConfigPrettierPlaceLast
 } from '@upfluence/w-conf/eslint';
+
+const testFiles = ['packages/*/tests/**/*-test.{js,ts}'];
 
 export default defineConfig(
   ...DEFAULT_IGNORES,
@@ -257,8 +262,78 @@ export default defineConfig(
   ...emberConfig,
   ...javascript,
   ...typescript,
-  ...qunitTests(['packages/*/tests/**/*-test.{js,ts}']),
+  ...qunitTests(testFiles),
   ...nodeFiles(),
+  ...customRules([...testFiles, ...DEFAULT_NODE_FILES]),
   eslintConfigPrettierPlaceLast
 );
 ```
+
+`customRules(excludedFiles)` turns w-conf's own rules on for `.js` and `.ts` files,
+except `excludedFiles` (test and node files by default).
+
+#### `upfluence/no-intl-assignation`
+
+The apps switch language without a reload. ember-intl then re-renders `{{t}}` and
+the getters that call `intl.t()`, but a translated string stored in a property, a
+class field or a constructor keeps the previous language until the component is
+created again. This rule reports each `intl.t()` call whose result is stored:
+
+```ts
+// reported
+this.feedbackContent = this.intl.t('…');
+@tracked regexError = this.intl.t('…');
+options = [{ label: this.intl.t('…') }];
+this.items = data.map((item) => ({ label: this.intl.t(item.key) }));
+
+// allowed
+get feedbackContent() {
+  return this.intl.t(this.feedbackKey);
+}
+onSave = () => this.toast.success(this.intl.t('…'));
+this.toast.success(this.intl.t('…'));
+```
+
+The fix is to store the key, not the text, and translate it in a getter or in the
+template ([Strings stored in state](https://github.com/upfluence/RFCs/blob/de66866745acec16c7529876457b2ea23e55f91a/rfcs/multi-language-support/frontend.md#strings-stored-in-state)).
+There is no autofix.
+
+What counts as stored: a value assigned to a property of `this` or of an object
+that outlives the function (a module-level constant, an import), and class field
+values. The rule follows the value through object and array literals, spreads,
+`?:`, `||`/`??`, `+`, template literals, TypeScript assertions, and the callbacks
+of `map`, `flatMap`, `reduce`, `reduceRight` and `Array.from`. It doesn't report
+getters, values that are functions, call arguments, or properties of a parameter
+or a local variable. It can't follow a value through a local variable, a function
+call or a classic `set()`, so code review covers those:
+
+```ts
+const label = this.intl.t('…');
+this.label = label; // not reported
+```
+
+`serviceNames` (default `['intl']`) lists the names the intl service is read
+under (`this.intl.t()`, `intl.t()`). Your value replaces the default, so keep
+`'intl'` in it:
+
+```js
+buildConfiguration({}, { rules: { 'upfluence/no-intl-assignation': ['error', { serviceNames: ['intl', 'i18n'] }] } });
+```
+
+##### Existing violations
+
+A repo that bumps w-conf records the violations it already has with ESLint's
+[bulk suppressions](https://eslint.org/docs/latest/use/suppressions), so new
+code fails while the backlog is fixed:
+
+```bash
+pnpm exec eslint . --suppress-rule upfluence/no-intl-assignation
+```
+
+It writes `eslint-suppressions.json` (a count per file and rule) in the directory
+ESLint runs from, to commit. A monorepo that lints package by package gets one
+file per package. `--suppress-all` records every other failing rule too.
+
+Once a stored string is fixed, run `pnpm exec eslint . --prune-suppressions`:
+ESLint exits with an error while the suppressions file lists violations that are
+gone. Adding a stored string to a file that has suppressions fails as usual.
