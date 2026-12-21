@@ -233,6 +233,10 @@ and ES module semantics for `.mjs`.
 > (untyped) preset. Type-aware linting (`recommendedTypeChecked`) is intentionally
 > deferred.
 
+The shared config enforces a minimum identifier length of two characters for
+variables and parameters. `i`, `j`, `x`, and `y` are allowed; property names
+are excluded.
+
 For advanced composition (monorepos, custom blocks), use named exports and keep
 `eslintConfigPrettierPlaceLast` last:
 

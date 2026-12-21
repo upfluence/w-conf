@@ -132,6 +132,7 @@ export const codeQuality = /** @type {ESLintConfigElement[]} */ ([
       curly: ['error', 'multi'],
       'dot-notation': 'error',
       eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'id-length': ['error', { min: 2, properties: 'never', exceptions: ['i', 'j', 'x', 'y'] }],
       'max-depth': 'error',
       'no-array-constructor': 'error',
       'no-else-return': 'error',

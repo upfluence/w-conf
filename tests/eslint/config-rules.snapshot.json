@@ -657,6 +657,20 @@
         "profiles": ["base-js", "qunit-js", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
       }
     ],
+    "id-length": [
+      {
+        "config": [
+          "error",
+          {
+            "exceptionPatterns": [],
+            "exceptions": ["i", "j", "x", "y"],
+            "min": 2,
+            "properties": "never"
+          }
+        ],
+        "profiles": ["base-js", "base-ts", "qunit-js", "qunit-ts", "node-js", "node-cjs", "node-mjs", "node-config-mjs"]
+      }
+    ],
     "max-depth": [
       {
         "config": ["error", 4],
