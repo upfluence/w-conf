@@ -82,8 +82,15 @@ const passesValueUp = (parent, child) => {
       return parent.operator === '+';
     case 'SequenceExpression':
       return parent.expressions.at(-1) === child;
-    case 'MemberExpression':
-      return parent.object === child;
+    case 'MemberExpression': {
+      if (parent.object !== child) return false;
+      const object = unwrapTypes(child);
+      return (
+        object.type !== 'ArrayExpression' ||
+        memberName(parent) !== 'length' ||
+        object.elements.some((element) => element?.type === 'SpreadElement')
+      );
+    }
     case 'CallExpression':
       return parent.callee === child;
     default:
@@ -106,10 +113,19 @@ const enclosingFunction = (node) => {
  * @returns {Node | undefined}
  */
 const callRunningCallback = (fn) => {
-  const call = fn.parent;
-  if (call?.type !== 'CallExpression' || !call.arguments.some((argument) => argument === fn)) return undefined;
-  const name = memberName(unwrapTypes(/** @type {Node} */ (call.callee)));
-  return name !== undefined && CALLBACKS_RETURNING_VALUES.has(name) ? call : undefined;
+  let argument = fn;
+  while (argument.parent && TYPE_WRAPPERS.has(argument.parent.type)) argument = argument.parent;
+  const call = argument.parent;
+  if (call?.type !== 'CallExpression') return undefined;
+  const callee = unwrapTypes(/** @type {Node} */ (call.callee));
+  const name = memberName(callee);
+  if (name === undefined || !CALLBACKS_RETURNING_VALUES.has(name)) return undefined;
+  if (name === 'from') {
+    if (callee.type !== 'MemberExpression') return undefined;
+    const receiver = unwrapTypes(/** @type {Node} */ (callee.object));
+    if (receiver.type !== 'Identifier' || receiver.name !== 'Array') return undefined;
+  }
+  return call.arguments[name === 'from' ? 1 : 0] === argument ? call : undefined;
 };
 
 /**
@@ -135,7 +151,11 @@ const outlivesFunction = (sourceCode, target) => {
   let root = unwrapTypes(target);
   if (root.type !== 'MemberExpression') return false;
   while (root.type === 'MemberExpression') root = unwrapTypes(/** @type {Node} */ (root.object));
-  return !isFunctionLocal(sourceCode, root);
+  return (
+    root.type === 'ThisExpression' ||
+    root.type === 'Super' ||
+    (root.type === 'Identifier' && !isFunctionLocal(sourceCode, root))
+  );
 };
 
 /**
@@ -162,10 +182,13 @@ const findStore = (sourceCode, value) => {
       continue;
     }
 
-    if (parent.type === 'AssignmentExpression')
-      return parent.right === node && outlivesFunction(sourceCode, /** @type {Node} */ (parent.left))
-        ? parent
-        : undefined;
+    if (parent.type === 'AssignmentExpression') {
+      if (parent.right !== node) return undefined;
+      if (outlivesFunction(sourceCode, /** @type {Node} */ (parent.left))) return parent;
+      if (parent.operator !== '=') return undefined;
+      node = parent;
+      continue;
+    }
 
     if (CLASS_FIELDS.has(parent.type))
       return /** @type {{ value: unknown }} */ (/** @type {unknown} */ (parent)).value === node ? parent : undefined;
@@ -181,12 +204,19 @@ const findStore = (sourceCode, value) => {
  * @param {Node} node
  * @returns {boolean}
  */
-const isInGetter = (sourceCode, node) =>
-  sourceCode
-    .getAncestors(node)
-    .some(
-      (ancestor) => (ancestor.type === 'MethodDefinition' || ancestor.type === 'Property') && ancestor.kind === 'get'
-    );
+const isInGetter = (sourceCode, node) => {
+  for (const ancestor of sourceCode.getAncestors(node).reverse()) {
+    if (!FUNCTIONS.has(ancestor.type)) continue;
+    const { parent } = ancestor;
+    if (
+      (parent?.type === 'MethodDefinition' || parent?.type === 'Property') &&
+      parent.kind === 'get'
+    )
+      return true;
+    if (!callRunningCallback(ancestor)) return false;
+  }
+  return false;
+};
 
 /** @type {RuleModule} */
 const rule = {
