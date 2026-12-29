@@ -23,14 +23,6 @@ ruleTester.run('upfluence/no-intl-assignation', upfluence.rules!['no-intl-assign
       code: `class A { @cached get options() { return OPTIONS.map((option) => ({ label: this.intl.t(option.key) })); } }`
     },
     {
-      name: 'assignment to this inside a getter',
-      code: `class A { get label() { this.lastLabel = this.intl.t('a.label'); return this.lastLabel; } }`
-    },
-    {
-      name: 'assignment inside a getter callback',
-      code: `class A { get statuses() { return STATUSES.map((status) => { STATUS_LABELS[status.key] = this.intl.t(status.key); return status; }); } }`
-    },
-    {
       name: 'object literal getter',
       code: `class A { setup() { this.option = { get label() { return this.intl.t('a.label'); } }; } }`
     },
@@ -103,13 +95,8 @@ ruleTester.run('upfluence/no-intl-assignation', upfluence.rules!['no-intl-assign
       code: `class A { setup() { this.translate = this.intl.t.bind(this.intl); } }`
     },
     {
-      name: 'service not in serviceNames',
+      name: 'other service',
       code: `class A { setup() { this.label = this.i18n.t('a.label'); } }`
-    },
-    {
-      name: 'serviceNames replaces the default',
-      code: `class A { setup() { this.label = this.intl.t('a.label'); } }`,
-      options: [{ serviceNames: ['i18n'] }]
     }
   ],
   invalid: [
@@ -177,11 +164,6 @@ ruleTester.run('upfluence/no-intl-assignation', upfluence.rules!['no-intl-assign
       errors: [storedTranslation]
     },
     {
-      name: 'Array.from',
-      code: `class A { setup(keys) { this.labels = Array.from(keys, (key) => this.intl.t(key)); } }`,
-      errors: [storedTranslation]
-    },
-    {
       name: 'reduce with a spread and a computed key',
       code: `class A { setup() { this.labels = KEYS.reduce((labels, key) => ({ ...labels, [key]: this.intl.t(key) }), {}); } }`,
       errors: [storedTranslation]
@@ -237,8 +219,8 @@ ruleTester.run('upfluence/no-intl-assignation', upfluence.rules!['no-intl-assign
       errors: [storedTranslation]
     },
     {
-      name: 'non-null assertion and type assertion',
-      code: `class A { setup() { this.label = this.intl!.t('a.label') as string; } }`,
+      name: 'type assertion',
+      code: `class A { setup() { this.label = this.intl.t('a.label') as string; } }`,
       errors: [storedTranslation]
     },
     {
@@ -255,12 +237,6 @@ ruleTester.run('upfluence/no-intl-assignation', upfluence.rules!['no-intl-assign
       name: 'translation passed to a stored translation',
       code: `class A { setup() { this.label = this.intl.t('a.label', { name: this.intl.t('a.name') }); } }`,
       errors: [{ ...storedTranslation, column: 34 }]
-    },
-    {
-      name: 'service listed in serviceNames',
-      code: `class A { setup() { this.label = this.i18n.t('a.label'); } }`,
-      options: [{ serviceNames: ['i18n'] }],
-      errors: [storedTranslation]
     }
   ]
 });

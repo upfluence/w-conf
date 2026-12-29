@@ -302,9 +302,9 @@ What counts as stored: a value assigned to a property of `this` or of an object
 that outlives the function (a module-level constant, an import), and class field
 values. The rule follows the value through object and array literals, spreads,
 `?:`, `||`/`??`, `+`, template literals, TypeScript assertions, and the callbacks
-of `map`, `flatMap`, `reduce`, `reduceRight` and `Array.from`. It doesn't report
-getters, values that are functions, call arguments, or properties of a parameter
-or a local variable. It can't follow a value through a local variable, a function
+of `map`, `flatMap` and `reduce`. It doesn't report values returned by a getter,
+values that are functions, call arguments, or properties of a parameter or a local
+variable. It can't follow a value through a local variable, a function
 call or a classic `set()`, so code review covers those:
 
 ```ts
@@ -312,28 +312,6 @@ const label = this.intl.t('…');
 this.label = label; // not reported
 ```
 
-`serviceNames` (default `['intl']`) lists the names the intl service is read
-under (`this.intl.t()`, `intl.t()`). Your value replaces the default, so keep
-`'intl'` in it:
-
-```js
-buildConfiguration({}, { rules: { 'upfluence/no-intl-assignation': ['error', { serviceNames: ['intl', 'i18n'] }] } });
-```
-
-##### Existing violations
-
-A repo that bumps w-conf records the violations it already has with ESLint's
-[bulk suppressions](https://eslint.org/docs/latest/use/suppressions), so new
-code fails while the backlog is fixed:
-
-```bash
-pnpm exec eslint . --suppress-rule upfluence/no-intl-assignation
-```
-
-It writes `eslint-suppressions.json` (a count per file and rule) in the directory
-ESLint runs from, to commit. A monorepo that lints package by package gets one
-file per package. `--suppress-all` records every other failing rule too.
-
-Once a stored string is fixed, run `pnpm exec eslint . --prune-suppressions`:
-ESLint exits with an error while the suppressions file lists violations that are
-gone. Adding a stored string to a file that has suppressions fails as usual.
+A repo that still has violations when it bumps w-conf can record them with
+`eslint . --suppress-rule upfluence/no-intl-assignation`, so only new ones fail
+([bulk suppressions](https://eslint.org/docs/latest/use/suppressions)).

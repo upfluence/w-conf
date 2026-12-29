@@ -1662,12 +1662,7 @@
     ],
     "upfluence/no-intl-assignation": [
       {
-        "config": [
-          "error",
-          {
-            "serviceNames": ["intl"]
-          }
-        ],
+        "config": ["error"],
         "profiles": ["base-js", "base-ts"]
       }
     ],

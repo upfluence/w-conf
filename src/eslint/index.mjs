@@ -340,7 +340,7 @@ export const nodeFiles = (files = DEFAULT_NODE_FILES) => {
 
 /*
  * w-conf's own rules, for app and addon code (off in test and node files).
- * The plugin is registered for every file, so a repo can override a rule's options without a `files` key.
+ * The plugin is registered for every file, so a repo can override a rule's severity without a `files` key.
  */
 /**
  * @param {string[]} [excludedFiles=[...DEFAULT_TEST_FILES, ...DEFAULT_NODE_FILES]]
