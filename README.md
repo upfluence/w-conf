@@ -157,6 +157,7 @@ It includes:
 - `typescript-eslint` (`recommended`, untyped)
 - `eslint-plugin-qunit` for tests
 - `eslint-plugin-n` recommended rules for node/config files
+- w-conf's own rules (`customRules`): [`upfluence/no-intl-assignation`](#upfluenceno-intl-assignation)
 - `eslint-config-prettier`
 
 References:
@@ -246,9 +247,13 @@ import {
   typescript,
   qunitTests,
   nodeFiles,
+  customRules,
   DEFAULT_IGNORES,
+  DEFAULT_NODE_FILES,
   eslintConfigPrettierPlaceLast
 } from '@upfluence/w-conf/eslint';
+
+const testFiles = ['packages/*/tests/**/*-test.{js,ts}'];
 
 export default defineConfig(
   ...DEFAULT_IGNORES,
@@ -257,8 +262,56 @@ export default defineConfig(
   ...emberConfig,
   ...javascript,
   ...typescript,
-  ...qunitTests(['packages/*/tests/**/*-test.{js,ts}']),
+  ...qunitTests(testFiles),
   ...nodeFiles(),
+  ...customRules([...testFiles, ...DEFAULT_NODE_FILES]),
   eslintConfigPrettierPlaceLast
 );
 ```
+
+`customRules(excludedFiles)` turns w-conf's own rules on for `.js` and `.ts` files,
+except `excludedFiles` (test and node files by default).
+
+#### `upfluence/no-intl-assignation`
+
+The apps switch language without a reload. ember-intl then re-renders `{{t}}` and
+the getters that call `intl.t()`, but a translated string stored in a property, a
+class field or a constructor keeps the previous language until the component is
+created again. This rule reports each `intl.t()` call whose result is stored:
+
+```ts
+// reported
+this.feedbackContent = this.intl.t('…');
+@tracked regexError = this.intl.t('…');
+options = [{ label: this.intl.t('…') }];
+this.items = data.map((item) => ({ label: this.intl.t(item.key) }));
+
+// allowed
+get feedbackContent() {
+  return this.intl.t(this.feedbackKey);
+}
+onSave = () => this.toast.success(this.intl.t('…'));
+this.toast.success(this.intl.t('…'));
+```
+
+The fix is to store the key, not the text, and translate it in a getter or in the
+template ([Strings stored in state](https://github.com/upfluence/RFCs/blob/de66866745acec16c7529876457b2ea23e55f91a/rfcs/multi-language-support/frontend.md#strings-stored-in-state)).
+There is no autofix.
+
+What counts as stored: a value assigned to a property of `this` or of an object
+that outlives the function (a module-level constant, an import), and class field
+values. The rule follows the value through object and array literals, spreads,
+`?:`, `||`/`??`, `+`, template literals, TypeScript assertions, and the callbacks
+of `map`, `flatMap` and `reduce`. It doesn't report values returned by a getter,
+values that are functions, call arguments, or properties of a parameter or a local
+variable. It can't follow a value through a local variable, a function
+call or a classic `set()`, so code review covers those:
+
+```ts
+const label = this.intl.t('…');
+this.label = label; // not reported
+```
+
+A repo that still has violations when it bumps w-conf can record them with
+`eslint . --suppress-rule upfluence/no-intl-assignation`, so only new ones fail
+([bulk suppressions](https://eslint.org/docs/latest/use/suppressions)).
